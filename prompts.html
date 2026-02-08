@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Prompts | Constellation Workspace</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="bg-grid" aria-hidden="true"></div>
+    <div class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">PROMPT VAULT</p>
+          <h1>Reusable Prompt Assets</h1>
+        </div>
+        <div class="topbar-actions">
+          <nav class="site-nav">
+            <a class="nav-link" href="./index.html">Overview</a>
+            <a class="nav-link" href="./threads.html">Threads</a>
+            <a class="nav-link" href="./sources.html">Sources</a>
+            <a class="nav-link is-current" href="./prompts.html">Prompts</a>
+            <a class="nav-link" href="./import.html">Import</a>
+            <a class="nav-link" href="./integrations.html">Integrations</a>
+            <a class="nav-link" href="./team.html">Team</a>
+            <a class="nav-link" href="./account.html">Account</a>
+          </nav>
+          <button id="addPromptBtn" class="btn btn-primary">Add Prompt</button>
+        </div>
+      </header>
+
+      <div class="layout-sources">
+        <aside class="panel panel-filters">
+          <div class="provider-switch" role="group" aria-label="Provider filter">
+            <button class="provider-chip provider-chatgpt is-active" data-provider-toggle="chatgpt">ChatGPT</button>
+            <button class="provider-chip provider-claude is-active" data-provider-toggle="claude">Claude</button>
+            <button class="provider-chip is-active" data-provider-toggle="both">Both</button>
+          </div>
+
+          <label class="field">
+            <span>Search</span>
+            <input id="promptSearchInput" type="search" placeholder="Prompt title or content..." />
+          </label>
+
+          <div class="field">
+            <span>Tags</span>
+            <div id="promptTagFilters" class="tag-cloud"></div>
+          </div>
+        </aside>
+
+        <main class="panel panel-main">
+          <section id="promptStats" class="stats"></section>
+          <section id="promptPageGrid" class="prompt-grid"></section>
+        </main>
+      </div>
+    </div>
+
+    <dialog id="promptDialog">
+      <form id="promptForm" method="dialog">
+        <h2>Add Prompt</h2>
+        <label class="field">
+          <span>Title</span>
+          <input name="title" required />
+        </label>
+        <label class="field">
+          <span>Provider</span>
+          <select name="provider">
+            <option value="both">Both</option>
+            <option value="chatgpt">ChatGPT</option>
+            <option value="claude">Claude</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Tags (comma separated)</span>
+          <input name="tags" placeholder="analysis, memo, launch" />
+        </label>
+        <label class="field">
+          <span>Prompt Text</span>
+          <textarea name="content" rows="5" required></textarea>
+        </label>
+        <div class="dialog-actions">
+          <button id="cancelPromptBtn" type="button" class="btn btn-secondary">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Prompt</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script src="./store.js" defer></script>
+    <script src="./prompts.js" defer></script>
+  </body>
+</html>

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Import | Constellation Workspace</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="bg-grid" aria-hidden="true"></div>
+    <div class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">ONE-CLICK IMPORT</p>
+          <h1>Bring ChatGPT and Claude History In</h1>
+        </div>
+        <nav class="site-nav">
+          <a class="nav-link" href="./index.html">Overview</a>
+          <a class="nav-link" href="./threads.html">Threads</a>
+          <a class="nav-link" href="./sources.html">Sources</a>
+          <a class="nav-link" href="./prompts.html">Prompts</a>
+          <a class="nav-link is-current" href="./import.html">Import</a>
+          <a class="nav-link" href="./integrations.html">Integrations</a>
+          <a class="nav-link" href="./team.html">Team</a>
+          <a class="nav-link" href="./account.html">Account</a>
+        </nav>
+      </header>
+
+      <main class="import-layout">
+        <section class="panel panel-main">
+          <h2>Import File</h2>
+          <label class="field">
+            <span>Export File (.zip, .json, .jsonl)</span>
+            <input id="importFileInput" type="file" accept=".zip,.json,.jsonl,application/zip,application/json" />
+          </label>
+
+          <div class="field">
+            <span>Provider Hint</span>
+            <select id="providerHint">
+              <option value="auto">Auto detect</option>
+              <option value="chatgpt">ChatGPT export</option>
+              <option value="claude">Claude export</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <span>Duplicate Handling</span>
+            <select id="duplicateMode">
+              <option value="skip">Skip existing imported conversations</option>
+              <option value="replace">Replace existing imported conversations</option>
+            </select>
+          </div>
+
+          <div class="detail-actions">
+            <button id="parseImportBtn" class="btn btn-primary">Parse and Import</button>
+            <button id="downloadImportReportBtn" class="btn btn-secondary">Download Report</button>
+          </div>
+
+          <p id="importStatus" class="integration-status">Ready.</p>
+          <p class="empty-state">
+            Tip: If your export is huge, import in smaller chunks. Current demo limit is roughly 58MB per file.
+          </p>
+        </section>
+
+        <section class="panel panel-main">
+          <h2>Import Summary</h2>
+          <section id="importStats" class="stats"></section>
+        </section>
+
+        <section class="panel panel-main">
+          <h2>Warnings</h2>
+          <section id="importWarnings" class="activity-feed"></section>
+        </section>
+
+        <section class="panel panel-main">
+          <h2>Preview (First 20)</h2>
+          <section id="importPreview" class="activity-feed"></section>
+        </section>
+      </main>
+    </div>
+
+    <script src="./store.js" defer></script>
+    <script src="./import.js" defer></script>
+  </body>
+</html>

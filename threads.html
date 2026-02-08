@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Threads | Constellation Workspace</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="bg-grid" aria-hidden="true"></div>
+    <div class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">THREAD WORKSPACE</p>
+          <h1>Conversation Control Center</h1>
+        </div>
+        <div class="topbar-actions">
+          <nav class="site-nav">
+            <a class="nav-link" href="./index.html">Overview</a>
+            <a class="nav-link is-current" href="./threads.html">Threads</a>
+            <a class="nav-link" href="./sources.html">Sources</a>
+            <a class="nav-link" href="./prompts.html">Prompts</a>
+            <a class="nav-link" href="./import.html">Import</a>
+            <a class="nav-link" href="./integrations.html">Integrations</a>
+            <a class="nav-link" href="./team.html">Team</a>
+            <a class="nav-link" href="./account.html">Account</a>
+          </nav>
+          <button id="addThreadBtn" class="btn btn-primary">New Thread</button>
+          <button id="exportBtn" class="btn btn-secondary">Export JSON</button>
+        </div>
+      </header>
+
+      <div class="layout">
+        <aside class="panel panel-filters">
+          <div class="panel-head">
+            <h2>Filters</h2>
+            <button id="clearFiltersBtn" class="link-btn">Reset</button>
+          </div>
+
+          <div class="provider-switch" role="group" aria-label="Active providers">
+            <button class="provider-chip provider-chatgpt is-active" data-provider-toggle="chatgpt">ChatGPT</button>
+            <button class="provider-chip provider-claude is-active" data-provider-toggle="claude">Claude</button>
+          </div>
+
+          <label class="field">
+            <span>Search</span>
+            <input id="searchInput" type="search" placeholder="Title, summary, tag..." />
+          </label>
+
+          <div class="field">
+            <span>Status</span>
+            <div class="toggle-group" id="statusFilters"></div>
+          </div>
+
+          <div class="field">
+            <span>Folders</span>
+            <div class="toggle-group" id="folderFilters"></div>
+          </div>
+
+          <div class="field">
+            <span>Tags</span>
+            <div id="tagFilters" class="tag-cloud"></div>
+          </div>
+
+          <div class="field">
+            <div class="panel-head compact">
+              <span>Saved Views</span>
+              <button id="saveViewBtn" class="link-btn">Save</button>
+            </div>
+            <div id="savedViews" class="saved-views"></div>
+          </div>
+        </aside>
+
+        <main class="panel panel-main">
+          <section class="stats" id="statsRow"></section>
+
+          <section class="section-header">
+            <h2>Thread Stream</h2>
+            <div class="sort-wrap">
+              <label for="sortSelect">Sort</label>
+              <select id="sortSelect">
+                <option value="recent">Most Recent</option>
+                <option value="priority">Priority</option>
+                <option value="sources">Most Sources</option>
+              </select>
+            </div>
+          </section>
+
+          <section id="threadGrid" class="thread-grid"></section>
+
+          <section class="section-header">
+            <h2>Prompt Vault (Quick Access)</h2>
+            <a class="link-btn" href="./prompts.html">Open Full Prompt Page</a>
+          </section>
+          <section id="promptGrid" class="prompt-grid"></section>
+        </main>
+
+        <aside class="panel panel-detail" id="detailPanel">
+          <div id="detailEmpty" class="empty-state">Select a thread to inspect sources and notes.</div>
+          <div id="detailContent" class="detail-content hidden">
+            <div class="detail-head">
+              <div>
+                <p id="detailProvider" class="eyebrow"></p>
+                <h2 id="detailTitle"></h2>
+              </div>
+              <button id="archiveBtn" class="btn btn-secondary">Archive</button>
+            </div>
+
+            <p id="detailSummary" class="detail-summary"></p>
+
+            <div class="detail-meta">
+              <span id="detailUpdated"></span>
+              <span id="detailFolder"></span>
+            </div>
+
+            <div class="detail-actions">
+              <button id="openChatgptBtn" class="btn btn-secondary">Open in ChatGPT</button>
+              <button id="openClaudeBtn" class="btn btn-secondary">Open in Claude</button>
+              <button id="copyBriefBtn" class="btn btn-primary">Copy Brief</button>
+              <button id="generateDraftBtn" class="btn btn-primary">Generate AI Draft</button>
+            </div>
+
+            <div id="detailTags" class="tag-cloud"></div>
+
+            <section>
+              <h3>Sources</h3>
+              <ul id="detailSources" class="source-list"></ul>
+            </section>
+
+            <section>
+              <h3>Working Notes</h3>
+              <textarea id="detailNotes" rows="7" placeholder="Capture decisions, blockers, follow-ups..."></textarea>
+            </section>
+
+            <section>
+              <div class="section-header">
+                <h3>Draft Response</h3>
+                <button id="copyDraftBtn" class="link-btn">Copy</button>
+              </div>
+              <p id="draftStatus" class="integration-status">Connect provider keys in Integrations to enable drafting.</p>
+              <textarea id="draftOutput" rows="10" placeholder="AI draft output will appear here..." readonly></textarea>
+            </section>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <dialog id="threadDialog">
+      <form id="threadForm" method="dialog">
+        <h2>Create Thread</h2>
+        <label class="field">
+          <span>Title</span>
+          <input name="title" required />
+        </label>
+        <label class="field">
+          <span>Provider</span>
+          <select name="provider">
+            <option value="chatgpt">ChatGPT</option>
+            <option value="claude">Claude</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Folder</span>
+          <input name="folder" placeholder="Ops, Strategy, Product..." required />
+        </label>
+        <label class="field">
+          <span>Tags (comma separated)</span>
+          <input name="tags" placeholder="roadmap, qa, launch" />
+        </label>
+        <label class="field">
+          <span>Summary</span>
+          <textarea name="summary" rows="3" required></textarea>
+        </label>
+        <div class="dialog-actions">
+          <button type="button" class="btn btn-secondary" id="cancelThreadBtn">Cancel</button>
+          <button type="submit" class="btn btn-primary">Create</button>
+        </div>
+      </form>
+    </dialog>
+
+    <template id="statCardTemplate">
+      <article class="stat-card">
+        <p class="label"></p>
+        <p class="value"></p>
+      </article>
+    </template>
+
+    <template id="threadCardTemplate">
+      <article class="thread-card">
+        <div class="thread-card-head">
+          <p class="provider"></p>
+          <p class="status"></p>
+        </div>
+        <h3></h3>
+        <p class="summary"></p>
+        <div class="tags"></div>
+        <div class="thread-card-meta">
+          <span class="folder"></span>
+          <span class="sources"></span>
+        </div>
+      </article>
+    </template>
+
+    <template id="promptCardTemplate">
+      <article class="prompt-card">
+        <div class="prompt-head">
+          <h3></h3>
+          <button class="link-btn copy-btn">Copy</button>
+        </div>
+        <p class="prompt-content"></p>
+        <div class="tags"></div>
+      </article>
+    </template>
+
+    <script src="./store.js" defer></script>
+    <script src="./ai.js" defer></script>
+    <script src="./threads.js" defer></script>
+  </body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "name": "constellation-ai-workspace",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Boss-ready ChatGPT/Claude organization dashboard",
+  "dependencies": {
+    "adm-zip": "^0.5.16"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "check": "node --check server.js && node --check store.js && node --check ai.js && node --check dashboard.js && node --check threads.js && node --check sources.js && node --check prompts.js && node --check import.js && node --check integrations.js && node --check team.js && node --check account.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

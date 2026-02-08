@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: constellation-ai-workspace
+    env: node
+    plan: starter
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      - key: NODE_ENV
+        value: production
+      - key: HOST
+        value: 0.0.0.0
+      - key: PORT
+        value: "8787"
+      - key: DATA_DIR
+        value: /var/data
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: AUTH_SECRET
+        generateValue: true
+    disk:
+      name: constellation-data
+      mountPath: /var/data
+      sizeGB: 1

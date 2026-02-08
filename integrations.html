@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Integrations | Constellation Workspace</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="bg-grid" aria-hidden="true"></div>
+    <div class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">INTEGRATIONS</p>
+          <h1>Provider Connections</h1>
+        </div>
+        <nav class="site-nav">
+          <a class="nav-link" href="./index.html">Overview</a>
+          <a class="nav-link" href="./threads.html">Threads</a>
+          <a class="nav-link" href="./sources.html">Sources</a>
+          <a class="nav-link" href="./prompts.html">Prompts</a>
+          <a class="nav-link" href="./import.html">Import</a>
+          <a class="nav-link is-current" href="./integrations.html">Integrations</a>
+          <a class="nav-link" href="./team.html">Team</a>
+          <a class="nav-link" href="./account.html">Account</a>
+        </nav>
+      </header>
+
+      <main class="integration-layout">
+        <section class="panel panel-main">
+          <section id="integrationStats" class="stats"></section>
+        </section>
+
+        <section class="panel panel-main">
+          <div class="section-header">
+            <h2>Runtime Mode</h2>
+            <button id="testProxyBtn" class="btn btn-secondary">Check Proxy</button>
+          </div>
+          <div class="field">
+            <span>Connection Mode</span>
+            <label class="checkbox-row">
+              <input type="radio" name="connectionMode" value="proxy" id="modeProxy" />
+              <span>Proxy (recommended)</span>
+            </label>
+            <label class="checkbox-row">
+              <input type="radio" name="connectionMode" value="direct" id="modeDirect" />
+              <span>Direct browser calls</span>
+            </label>
+          </div>
+          <label class="field">
+            <span>Proxy Base URL</span>
+            <input id="proxyBaseUrl" type="text" placeholder="http://127.0.0.1:8787" />
+          </label>
+          <p id="proxyStatus" class="integration-status">Proxy not checked yet.</p>
+        </section>
+
+        <section class="panel panel-main">
+          <div class="section-header">
+            <h2>OpenAI</h2>
+            <button id="testOpenaiBtn" class="btn btn-secondary">Test Connection</button>
+          </div>
+          <label class="field">
+            <span>API Key</span>
+            <input id="openaiKey" type="password" placeholder="sk-..." />
+          </label>
+          <label class="field">
+            <span>Model</span>
+            <input id="openaiModel" type="text" placeholder="gpt-4.1-mini" />
+          </label>
+          <p id="openaiStatus" class="integration-status">Not tested yet.</p>
+        </section>
+
+        <section class="panel panel-main">
+          <div class="section-header">
+            <h2>Anthropic</h2>
+            <button id="testAnthropicBtn" class="btn btn-secondary">Test Connection</button>
+          </div>
+          <label class="field">
+            <span>API Key</span>
+            <input id="anthropicKey" type="password" placeholder="sk-ant-..." />
+          </label>
+          <label class="field">
+            <span>Model</span>
+            <input id="anthropicModel" type="text" placeholder="claude-3-5-sonnet-latest" />
+          </label>
+          <p id="anthropicStatus" class="integration-status">Not tested yet.</p>
+        </section>
+
+        <section class="panel panel-main">
+          <h2>Storage</h2>
+          <label class="checkbox-row">
+            <input id="persistKeys" type="checkbox" />
+            <span>Remember API keys in this browser</span>
+          </label>
+          <p class="empty-state">
+            Keys are used only for your local dashboard runtime. For production, move provider calls behind a backend
+            proxy.
+          </p>
+          <button id="saveSettingsBtn" class="btn btn-primary">Save Settings</button>
+        </section>
+      </main>
+    </div>
+
+    <script src="./store.js" defer></script>
+    <script src="./ai.js" defer></script>
+    <script src="./integrations.js" defer></script>
+  </body>
+</html>

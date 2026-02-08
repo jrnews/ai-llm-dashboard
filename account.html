@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Account | Constellation Workspace</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="bg-grid" aria-hidden="true"></div>
+    <div class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">ACCOUNT</p>
+          <h1>Team Login and Sharing</h1>
+        </div>
+        <nav class="site-nav">
+          <a class="nav-link" href="./index.html">Overview</a>
+          <a class="nav-link" href="./threads.html">Threads</a>
+          <a class="nav-link" href="./sources.html">Sources</a>
+          <a class="nav-link" href="./prompts.html">Prompts</a>
+          <a class="nav-link" href="./import.html">Import</a>
+          <a class="nav-link" href="./integrations.html">Integrations</a>
+          <a class="nav-link" href="./team.html">Team</a>
+          <a class="nav-link is-current" href="./account.html">Account</a>
+        </nav>
+      </header>
+
+      <main class="account-layout">
+        <section class="panel panel-main">
+          <h2>Current Session</h2>
+          <p id="accountStatus" class="integration-status">Checking auth...</p>
+          <div class="detail-actions">
+            <button id="refreshAuthBtn" class="btn btn-secondary">Refresh Auth</button>
+            <button id="pullRemoteBtn" class="btn btn-secondary">Pull Team Data</button>
+            <button id="pushRemoteBtn" class="btn btn-secondary">Push My Data</button>
+            <button id="logoutBtn" class="btn btn-primary">Logout</button>
+          </div>
+        </section>
+
+        <section class="panel panel-main">
+          <h2>Create Workspace Account</h2>
+          <form id="registerForm" class="form-grid">
+            <label class="field">
+              <span>Name</span>
+              <input name="name" required />
+            </label>
+            <label class="field">
+              <span>Email</span>
+              <input name="email" type="email" required />
+            </label>
+            <label class="field">
+              <span>Password (8+)</span>
+              <input name="password" type="password" required />
+            </label>
+            <label class="field">
+              <span>Workspace Name</span>
+              <input name="workspaceName" placeholder="Acme Growth Ops" />
+            </label>
+            <button type="submit" class="btn btn-primary">Create Account</button>
+          </form>
+        </section>
+
+        <section class="panel panel-main">
+          <h2>Login Existing Account</h2>
+          <form id="loginForm" class="form-grid">
+            <label class="field">
+              <span>Email</span>
+              <input name="email" type="email" required />
+            </label>
+            <label class="field">
+              <span>Password</span>
+              <input name="password" type="password" required />
+            </label>
+            <button type="submit" class="btn btn-primary">Login</button>
+          </form>
+        </section>
+      </main>
+    </div>
+    <script src="./store.js" defer></script>
+    <script src="./account.js" defer></script>
+  </body>
+</html>

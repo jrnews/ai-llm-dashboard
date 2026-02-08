@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Constellation AI Workspace</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="bg-grid" aria-hidden="true"></div>
+    <div class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">AI ORGANIZATION DASHBOARD</p>
+          <h1>Constellation Workspace</h1>
+        </div>
+        <div class="topbar-actions">
+          <nav class="site-nav">
+            <a class="nav-link is-current" href="./index.html">Overview</a>
+            <a class="nav-link" href="./threads.html">Threads</a>
+            <a class="nav-link" href="./sources.html">Sources</a>
+            <a class="nav-link" href="./prompts.html">Prompts</a>
+            <a class="nav-link" href="./import.html">Import</a>
+            <a class="nav-link" href="./integrations.html">Integrations</a>
+            <a class="nav-link" href="./team.html">Team</a>
+            <a class="nav-link" href="./account.html">Account</a>
+          </nav>
+          <button id="exportBriefBtn" class="btn btn-primary">Export Exec Brief</button>
+        </div>
+      </header>
+
+      <main class="overview-layout">
+        <section class="panel panel-main">
+          <section class="section-header">
+            <h2>Workspace Health</h2>
+          </section>
+          <section class="stats stats-overview" id="overviewStats"></section>
+        </section>
+
+        <section class="panel panel-main">
+          <section class="section-header">
+            <h2>Recent Threads</h2>
+            <a href="./threads.html" class="link-btn">Open Workspace</a>
+          </section>
+          <section id="recentThreads" class="thread-grid"></section>
+        </section>
+
+        <section class="panel panel-main">
+          <section class="section-header">
+            <h2>Focus Queue</h2>
+          </section>
+          <section id="focusList" class="focus-list"></section>
+        </section>
+
+        <section class="panel panel-main">
+          <section class="section-header">
+            <h2>Folder Load</h2>
+          </section>
+          <section id="folderList" class="folder-list"></section>
+        </section>
+      </main>
+    </div>
+
+    <script src="./store.js" defer></script>
+    <script src="./dashboard.js" defer></script>
+  </body>
+</html>

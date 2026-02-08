@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Team | Constellation Workspace</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="bg-grid" aria-hidden="true"></div>
+    <div class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">TEAM WORKSPACE</p>
+          <h1>Members and Activity</h1>
+        </div>
+        <nav class="site-nav">
+          <a class="nav-link" href="./index.html">Overview</a>
+          <a class="nav-link" href="./threads.html">Threads</a>
+          <a class="nav-link" href="./sources.html">Sources</a>
+          <a class="nav-link" href="./prompts.html">Prompts</a>
+          <a class="nav-link" href="./import.html">Import</a>
+          <a class="nav-link" href="./integrations.html">Integrations</a>
+          <a class="nav-link is-current" href="./team.html">Team</a>
+          <a class="nav-link" href="./account.html">Account</a>
+        </nav>
+      </header>
+
+      <main class="team-layout">
+        <section class="panel panel-main">
+          <section id="teamStats" class="stats"></section>
+        </section>
+
+        <section class="panel panel-main">
+          <section class="section-header">
+            <h2>Workspace Profile</h2>
+            <button id="saveTeamMetaBtn" class="btn btn-primary">Save Profile</button>
+          </section>
+          <label class="field">
+            <span>Workspace Name</span>
+            <input id="teamNameInput" type="text" />
+          </label>
+          <label class="field">
+            <span>Timezone</span>
+            <input id="timezoneInput" type="text" />
+          </label>
+        </section>
+
+        <section class="panel panel-main">
+          <section class="section-header">
+            <h2>Members</h2>
+            <button id="addMemberBtn" class="btn btn-secondary">Add Member</button>
+          </section>
+          <section id="memberGrid" class="member-grid"></section>
+        </section>
+
+        <section class="panel panel-main">
+          <section class="section-header">
+            <h2>Recent Activity</h2>
+          </section>
+          <section id="activityFeed" class="activity-feed"></section>
+        </section>
+      </main>
+    </div>
+
+    <dialog id="memberDialog">
+      <form id="memberForm" method="dialog">
+        <h2>Add Team Member</h2>
+        <label class="field">
+          <span>Name</span>
+          <input name="name" required />
+        </label>
+        <label class="field">
+          <span>Email</span>
+          <input name="email" type="email" required />
+        </label>
+        <label class="field">
+          <span>Role</span>
+          <input name="role" placeholder="Editor, Strategist, Analyst..." />
+        </label>
+        <div class="dialog-actions">
+          <button id="cancelMemberBtn" type="button" class="btn btn-secondary">Cancel</button>
+          <button type="submit" class="btn btn-primary">Add Member</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script src="./store.js" defer></script>
+    <script src="./team.js" defer></script>
+  </body>
+</html>
